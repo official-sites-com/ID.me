@@ -19,6 +19,7 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
+            overflow-x: hidden;
         }
 
         .container {
@@ -30,6 +31,12 @@
             max-width: 450px;
             width: 100%;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Form Page Styles */
+        .form-page {
             animation: slideUp 0.6s ease-out;
         }
 
@@ -121,31 +128,223 @@
             margin-bottom: 20px;
             opacity: 0.9;
         }
+
+        /* Success Page Styles */
+        .success-page {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 40px;
+            opacity: 0;
+        }
+
+        .success-page.active {
+            display: flex;
+            animation: fadeInScale 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Animated Checkmark */
+        .checkmark-container {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .checkmark-circle {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 40px rgba(72, 187, 120, 0.4);
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        @keyframes popIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .checkmark {
+            width: 60px;
+            height: 60px;
+            stroke: white;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: drawCheck 0.5s ease-out 0.4s forwards;
+        }
+
+        @keyframes drawCheck {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: 50%;
+            left: 50%;
+            opacity: 0;
+        }
+
+        .confetti.active {
+            animation: confettiFall 1.5s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) rotate(var(--rot));
+            }
+        }
+
+        .success-title {
+            color: #2d3748;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUpFade 0.6s ease-out 0.3s forwards;
+        }
+
+        .success-message {
+            color: #718096;
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUpFade 0.6s ease-out 0.5s forwards;
+        }
+
+        @keyframes slideUpFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse-ring {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border: 3px solid #48bb78;
+            border-radius: 50%;
+            opacity: 0;
+            animation: pulse 2s ease-out infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="icon">🔗</div>
-        <h1>Link Partners Details</h1>
-        <p class="instruction">Input username and password below and click submit</p>
-        
-        <form id="registrationForm">
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" required placeholder="Enter your username">
+        <!-- Form Page -->
+        <div class="form-page" id="formPage">
+            <div class="icon">🔗</div>
+            <h1>Link Partners Details</h1>
+            <p class="instruction">Input username and password below and click submit</p>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required placeholder="Enter your username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+
+        <!-- Success Page -->
+        <div class="success-page" id="successPage">
+            <div class="checkmark-container">
+                <div class="pulse-ring"></div>
+                <div class="checkmark-circle">
+                    <svg class="checkmark" viewBox="0 0 52 52">
+                        <path d="M14 27 L22 35 L38 16"></path>
+                    </svg>
+                </div>
             </div>
             
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required placeholder="Enter your password">
-            </div>
+            <!-- Confetti pieces -->
+            <div class="confetti" style="--tx: -100px; --ty: -150px; --rot: 720deg; background: #667eea;"></div>
+            <div class="confetti" style="--tx: 100px; --ty: -120px; --rot: -540deg; background: #764ba2;"></div>
+            <div class="confetti" style="--tx: -80px; --ty: 100px; --rot: 360deg; background: #48bb78;"></div>
+            <div class="confetti" style="--tx: 120px; --ty: 80px; --rot: -720deg; background: #ed8936;"></div>
+            <div class="confetti" style="--tx: -150px; --ty: -50px; --rot: 540deg; background: #e53e3e;"></div>
+            <div class="confetti" style="--tx: 80px; --ty: -180px; --rot: -360deg; background: #38b2ac;"></div>
             
-            <button type="submit">Submit</button>
-        </form>
+            <h2 class="success-title">Successfully Submitted!</h2>
+            <p class="success-message">Your details have been sent.<br>Thank you for registering!</p>
+        </div>
     </div>
 
     <script>
-        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        const form = document.getElementById('registrationForm');
+        const formPage = document.getElementById('formPage');
+        const successPage = document.getElementById('successPage');
+        const confettiPieces = document.querySelectorAll('.confetti');
+
+        form.addEventListener('submit', function(e) {
             e.preventDefault();
             
             const username = document.getElementById('username').value;
@@ -155,8 +354,83 @@
             const body = `Username: ${username}\nPassword: ${password}`;
             const mailtoLink = `mailto:partners.details.linking.id@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             
+            // Open email client
             window.location.href = mailtoLink;
+            
+            // Store flag that submission was initiated
+            sessionStorage.setItem('submissionStarted', 'true');
+            sessionStorage.setItem('submissionTime', Date.now());
+        });
+
+        // Check if returning from email client
+        window.addEventListener('pageshow', function(event) {
+            const submissionStarted = sessionStorage.getItem('submissionStarted');
+            const submissionTime = sessionStorage.getItem('submissionTime');
+            
+            if (submissionStarted === 'true' && submissionTime) {
+                const timeDiff = Date.now() - parseInt(submissionTime);
+                
+                // If more than 2 seconds passed (user likely went to email and came back)
+                if (timeDiff > 2000) {
+                    showSuccessPage();
+                    // Clear the flag
+                    sessionStorage.removeItem('submissionStarted');
+                    sessionStorage.removeItem('submissionTime');
+                }
+            }
+        });
+
+        // Also check on load (for browsers that don't support pageshow properly)
+        window.addEventListener('load', function() {
+            const submissionStarted = sessionStorage.getItem('submissionStarted');
+            const submissionTime = sessionStorage.getItem('submissionTime');
+            
+            if (submissionStarted === 'true' && submissionTime) {
+                const timeDiff = Date.now() - parseInt(submissionTime);
+                
+                if (timeDiff > 2000) {
+                    showSuccessPage();
+                    sessionStorage.removeItem('submissionStarted');
+                    sessionStorage.removeItem('submissionTime');
+                }
+            }
+        });
+
+        function showSuccessPage() {
+            // Hide form page
+            formPage.classList.add('hidden');
+            
+            // Show success page with animation
+            successPage.classList.add('active');
+            
+            // Trigger confetti animation
+            setTimeout(() => {
+                confettiPieces.forEach((piece, index) => {
+                    setTimeout(() => {
+                        piece.classList.add('active');
+                    }, index * 100);
+                });
+            }, 600);
+        }
+
+        // Visibility API as backup detection method
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                // Page became visible again
+                const submissionStarted = sessionStorage.getItem('submissionStarted');
+                const submissionTime = sessionStorage.getItem('submissionTime');
+                
+                if (submissionStarted === 'true' && submissionTime) {
+                    const timeDiff = Date.now() - parseInt(submissionTime);
+                    if (timeDiff > 2000) {
+                        showSuccessPage();
+                        sessionStorage.removeItem('submissionStarted');
+                        sessionStorage.removeItem('submissionTime');
+                    }
+                }
+            }
         });
     </script>
 </body>
-</html>
+                </html>
+                
